@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Automation Engineer - Hackathon 2026{% endblock %}
+
+{% block content %}
+<section class="page-header header-automation">
+    <div class="header-content">
+        <div class="header-icon">⚙️</div>
+        <h1>Automation Engineer</h1>
+        <p class="header-subtitle">Pipeline d'ingestion et automatisation</p>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-container">
+        <div class="detail-card">
+            <h2>👤 Rôle & Responsabilités</h2>
+            <p>
+                L'Automation Engineer développe et maintient les pipelines d'ingestion automatique. 
+                Cette personne assure que les nouveaux documents sont automatiquement détectés, 
+                traités et indexés sans intervention manuelle.
+            </p>
+        </div>
+
+        <div class="creative-tech-section">
+            <h2 class="animated-title">🛠️ La Machine Autonome</h2>
+            <div class="tech-showcase">
+                <div class="tech-card floating">
+                    <div class="tech-icon">👁️</div>
+                    <h3>Eagle Eye</h3>
+                    <p>Watchdog & inotify - Toujours à l'affût</p>
+                    <div class="tech-badge">Surveillance</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.2s">
+                    <div class="tech-icon">🔄</div>
+                    <h3>Auto-Pipeline</h3>
+                    <p>L'orchestrateur qui ne dort jamais</p>
+                    <div class="tech-badge">Automatique</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.4s">
+                    <div class="tech-icon">⚡</div>
+                    <h3>Task Ninja</h3>
+                    <p>Celery & RQ - Gérez tout en parallèle</p>
+                    <div class="tech-badge">Async</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.6s">
+                    <div class="tech-icon">📊</div>
+                    <h3>Performance Hub</h3>
+                    <p>Surveillez tout en temps réel</p>
+                    <div class="tech-badge">Monitoring</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h2>🚀 Pipeline Automation</h2>
+            <div class="feature-showcase">
+                <div class="showcase-item">
+                    <span class="showcase-number">01</span>
+                    <h3>File Detection</h3>
+                    <p>Détection automatique de nouveaux documents</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">02</span>
+                    <h3>Queue Management</h3>
+                    <p>Mise en file d'attente pour traitement</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">03</span>
+                    <h3>Processing</h3>
+                    <p>Orchestration du traitement multimodal</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">04</span>
+                    <h3>Indexing</h3>
+                    <p>Indexation automatique dans FAISS</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="automation-features">
+            <h3>✨ Fonctionnalités d'Automatisation</h3>
+            <div class="features-grid">
+                <div class="auto-feature">
+                    <span class="feature-emoji">🔄</span>
+                    <h4>Auto-sync</h4>
+                    <p>Synchronisation automatique en temps réel</p>
+                </div>
+                <div class="auto-feature">
+                    <span class="feature-emoji">🔁</span>
+                    <h4>Retry Logic</h4>
+                    <p>Réessai automatique en cas d'échec</p>
+                </div>
+                <div class="auto-feature">
+                    <span class="feature-emoji">📧</span>
+                    <h4>Notifications</h4>
+                    <p>Alertes par email ou webhook</p>
+                </div>
+                <div class="auto-feature">
+                    <span class="feature-emoji">📈</span>
+                    <h4>Performance Metrics</h4>
+                    <p>Métriques en temps réel</p>
+                </div>
+                <div class="auto-feature">
+                    <span class="feature-emoji">🛡️</span>
+                    <h4>Error Handling</h4>
+                    <p>Gestion robuste des erreurs</p>
+                </div>
+                <div class="auto-feature">
+                    <span class="feature-emoji">⚖️</span>
+                    <h4>Load Balancing</h4>
+                    <p>Distribution intelligente des charges</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Disponibilité</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Docs/jour</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Taux de Succès</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="/memory" class="btn btn-primary">← Memory Architecture</a>
+            <a href="/demo" class="btn btn-secondary">Demo UX →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

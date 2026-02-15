@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="gradient-text">AI-Powered Wellness</span> 
+            <br>& Self-Improvement 🌟
+        </h1>
+        <p class="hero-subtitle">
+            Une plateforme intelligente pour transformer vos documents en connaissances exploitables
+        </p>
+        <div class="hero-buttons">
+            <a href="/demo" class="btn btn-primary">✨ Voir la démo</a>
+            <a href="#team" class="btn btn-secondary">👥 Notre équipe</a>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="team">
+    <h2 class="section-title">Notre Équipe & Technologies 🚀</h2>
+    
+    <div class="team-grid">
+        <div class="team-card card-ai">
+            <div class="card-icon">🧠</div>
+            <h3>AI & Reasoning Lead</h3>
+            <p class="card-subtitle">👤 1</p>
+            <div class="tech-tags">
+                <span class="tag">LLM</span>
+                <span class="tag">Prompts</span>
+                <span class="tag">Verification</span>
+                <span class="tag">Uncertainty</span>
+            </div>
+            <a href="/ai-reasoning" class="card-link">En savoir plus →</a>
+        </div>
+
+        <div class="team-card card-multimodal">
+            <div class="card-icon">📄</div>
+            <h3>Multimodal Processing</h3>
+            <p class="card-subtitle">👤 2</p>
+            <div class="tech-tags">
+                <span class="tag">PDF</span>
+                <span class="tag">OCR</span>
+                <span class="tag">Extraction</span>
+                <span class="tag">Chunking</span>
+            </div>
+            <a href="/multimodal" class="card-link">En savoir plus →</a>
+        </div>
+
+        <div class="team-card card-memory">
+            <div class="card-icon">💾</div>
+            <h3>Memory Architect</h3>
+            <p class="card-subtitle">👤 3</p>
+            <div class="tech-tags">
+                <span class="tag">FAISS</span>
+                <span class="tag">Metadata</span>
+                <span class="tag">Persistence</span>
+                <span class="tag">Vector DB</span>
+            </div>
+            <a href="/memory" class="card-link">En savoir plus →</a>
+        </div>
+
+        <div class="team-card card-automation">
+            <div class="card-icon">⚙️</div>
+            <h3>Automation Engineer</h3>
+            <p class="card-subtitle">👤 4</p>
+            <div class="tech-tags">
+                <span class="tag">Folder Watcher</span>
+                <span class="tag">Ingestion</span>
+                <span class="tag">Pipeline</span>
+                <span class="tag">Auto-sync</span>
+            </div>
+            <a href="/automation" class="card-link">En savoir plus →</a>
+        </div>
+
+        <div class="team-card card-demo">
+            <div class="card-icon">✨</div>
+            <h3>UX & Demo Lead</h3>
+            <p class="card-subtitle">👤 5</p>
+            <div class="tech-tags">
+                <span class="tag">Streamlit</span>
+                <span class="tag">Demo Flow</span>
+                <span class="tag">Pitch</span>
+                <span class="tag">UX Design</span>
+            </div>
+            <a href="/demo" class="card-link">En savoir plus →</a>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <div class="about-content">
+        <h2 class="section-title">À propos du projet 💡</h2>
+        <p class="about-text">
+            Notre plateforme utilise l'intelligence artificielle pour traiter et analyser vos documents 
+            de manière intelligente. Grâce à une architecture modulaire et robuste, nous offrons :
+        </p>
+        <div class="feature-list">
+            <div class="feature-item">
+                <span class="feature-emoji">🔍</span>
+                <div>
+                    <h4>Extraction Intelligente</h4>
+                    <p>Traitement multimodal de PDF, images et textes avec OCR avancé</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">🤖</span>
+                <div>
+                    <h4>Raisonnement IA</h4>
+                    <p>LLM puissants pour répondre à vos questions avec précision</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">💭</span>
+                <div>
+                    <h4>Mémoire Persistante</h4>
+                    <p>Base vectorielle FAISS pour un rappel rapide et pertinent</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">⚡</span>
+                <div>
+                    <h4>Automatisation</h4>
+                    <p>Ingestion automatique et mise à jour en temps réel</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}memory-page{% endblock %}
+
+{% block content %}
+<nav class="dashboard-nav">
+    <div class="nav-left">
+        <a href="/" class="nav-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Rewind Logo" class="nav-logo-img">
+            <span class="rewind-text">Rewind</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-item">Today</a>
+        <a href="/conversation" class="nav-item">Reflect</a>
+        <a href="/memory-explorer" class="nav-item active">Memories</a>
+        <a href="/evolution" class="nav-item">Evolution</a>
+    </div>
+</nav>
+
+<main class="memory-explorer-container">
+    <div class="explorer-header">
+        <h1>Memory Constellation</h1>
+        <p>Your thoughts, connected across time</p>
+    </div>
+
+    <div class="memory-constellation">
+        <!-- Memory Nodes -->
+        {% for memory in memories %}
+        <div class="memory-node" data-pos-x="{{ memory.pos_x }}" data-pos-y="{{ memory.pos_y }}"
+            data-accent="{{ memory.accent_color }}">
+            <div class="node-glow"></div>
+            <div class="node-content category-{{ memory.category|lower }}">
+                <div class="node-header">
+                    <div class="node-icon">
+                        {% if memory.file_type == 'image' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                        {% elif memory.file_type == 'audio' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="23" />
+                            <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div class="node-category">{{ memory.category|upper }}</div>
+                </div>
+
+                <div class="node-info">
+                    <h4 class="node-title">{{ memory.display_name }}</h4>
+                    <div class="node-domain">{{ memory.domain }}</div>
+                    <div class="node-summary">
+                        {{ memory.description|truncatechars:80 }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Connection Lines -->
+        <svg class="connection-lines" id="connection-svg">
+            <!-- Dynamically generated connections -->
+        </svg>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const svg = document.getElementById('connection-svg');
+        const nodes = document.querySelectorAll('.memory-node');
+
+        // Apply dynamic styles from data attributes and create connections
+        nodes.forEach((node, i) => {
+            const posX = node.dataset.posX;
+            const posY = node.dataset.posY;
+            const accent = node.dataset.accent;
+
+            // Apply styles
+            node.style.left = `${posX}%`;
+            node.style.top = `${posY}%`;
+            node.style.setProperty('--node-accent', accent);
+
+            if (i < nodes.length - 1) {
+                const nextNode = nodes[i + 1];
+                const x1 = `${posX}%`;
+                const y1 = `${posY}%`;
+                const x2 = `${nextNode.dataset.posX}%`;
+                const y2 = `${nextNode.dataset.posY}%`;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('class', 'memory-connection');
+                svg.appendChild(line);
+            }
+        });
+    });
+</script>
+
+{% endblock %}

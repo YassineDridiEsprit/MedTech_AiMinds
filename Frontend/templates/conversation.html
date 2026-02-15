@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}conversation-page{% endblock %}
+
+{% block content %}
+<nav class="dashboard-nav">
+    <div class="nav-left">
+        <a href="/" class="nav-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Rewind Logo" class="nav-logo-img">
+            <span class="rewind-text">Rewind</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-item">Today</a>
+        <a href="/conversation" class="nav-item active">Reflect</a>
+        <a href="/memory-explorer" class="nav-item">Memories</a>
+        <a href="/evolution" class="nav-item">Evolution</a>
+    </div>
+</nav>
+
+<main class="conversation-container">
+    <div class="conversation-space">
+        <div class="conversation-thread" id="chat-thread">
+            <!-- Messages will be injected here -->
+            <div class="message-system">
+                <div class="response-card">
+                    <div class="response-body">
+                        <p>Hello! I'm your memory assistant. Ask me anything about your files, notes, or past
+                            activities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="conversation-input-area">
+            <textarea id="user-input" class="conversation-input"
+                placeholder="Ask anything about your memories, files, notes, or past activity…" rows="3"></textarea>
+            <button class="btn-send" id="send-btn">
+                <span>Reflect</span>
+            </button>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatThread = document.getElementById('chat-thread');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        async function sendMessage() {
+            const question = userInput.value.trim();
+            if (!question) return;
+
+            // Add user message to UI
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message-user';
+            userMsgDiv.innerHTML = `<p>"${question}"</p>`;
+            chatThread.appendChild(userMsgDiv);
+
+            userInput.value = '';
+            chatThread.scrollTop = chatThread.scrollHeight;
+
+            // Create loading state
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message-system';
+            loadingDiv.innerHTML = `
+            <div class="response-card">
+                <div class="response-body">
+                    <p class="loading-text">Thinking...</p>
+                </div>
+            </div>
+        `;
+            chatThread.appendChild(loadingDiv);
+
+            try {
+                const response = await fetch('http://127.0.0.1:5001/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+                const data = await response.json();
+
+                loadingDiv.remove();
+
+                const systemMsgDiv = document.createElement('div');
+                systemMsgDiv.className = 'message-system';
+
+                let sourceHtml = '';
+                if (data.sources && data.sources.length > 0) {
+                    sourceHtml = `
+                    <div class="file-summary">
+                        <p class="summary-label">Sources:</p>
+                        ${data.sources.map(s => `<p>• ${s.file_name} (${s.chunk_type || 'Unknown'}) - Score: ${s.score ? s.score.toFixed(3) : 'N/A'}</p>`).join('')}
+                    </div>
+                `;
+                }
+
+                systemMsgDiv.innerHTML = `
+                <div class="response-card">
+                    <div class="response-header">
+                        <span class="response-label">${data.query_intent || 'Response'}</span>
+                    </div>
+                    <div class="response-body">
+                        <p>${data.answer}</p>
+                        ${sourceHtml}
+                    </div>
+                </div>
+            `;
+                chatThread.appendChild(systemMsgDiv);
+                chatThread.scrollTop = chatThread.scrollHeight;
+
+            } catch (error) {
+                console.error('Error:', error);
+                loadingDiv.innerHTML = `
+                <div class="response-card" style="border-color: #ff4d4d;">
+                    <div class="response-body">
+                        <p>Sorry, I encountered an error connecting to the agent.</p>
+                    </div>
+                </div>
+            `;
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    });
+</script>
+{% endblock %}

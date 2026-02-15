@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}evolution-page{% endblock %}
+
+{% block content %}
+<nav class="dashboard-nav">
+    <div class="nav-left">
+        <a href="/" class="nav-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Rewind Logo" class="nav-logo-img">
+            <span class="rewind-text">Rewind</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-item">Today</a>
+        <a href="/conversation" class="nav-item">Reflect</a>
+        <a href="/memory-explorer" class="nav-item">Memories</a>
+        <a href="/evolution" class="nav-item active">Evolution</a>
+    </div>
+</nav>
+
+<main class="evolution-container">
+    <div class="evolution-header">
+        <h1>Your Personal Evolution</h1>
+        <p>Patterns in how you learn, think, and grow</p>
+    </div>
+
+    <!-- Journey Visualization -->
+    <div class="journey-visualization">
+        <div class="journey-header">
+            <h2>Your Journey</h2>
+            <div class="journey-legend">
+                <div class="legend-item">
+                    <div class="legend-line goals-line"></div>
+                    <span>Goals Path</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line progress-line"></div>
+                    <span>Your Progress</span>
+                </div>
+            </div>
+        </div>
+        <div class="journey-canvas-container">
+            <canvas id="journey-canvas"></canvas>
+            <div id="goal-markers"></div>
+        </div>
+    </div>
+
+    <div class="evolution-grid">
+        <!-- Learning Growth Timeline -->
+        <div class="evolution-card timeline-card">
+            <h3>🌱 Recent Reflections</h3>
+            <div class="timeline-visual" id="reflection-timeline">
+                {% if history %}
+                {% for item in history|slice:":3" %}
+                <div class="timeline-period">
+                    <div class="period-marker marker-high"></div>
+                    <div class="period-info">
+                        <span class="period-month">{{ item.timestamp|slice:":10" }}</span>
+                        <span class="period-focus">{{ item.question|truncatechars:40 }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>Start reflecting to see your journey here.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Focus Energy Map (Mocked with some logical variation) -->
+        <div class="evolution-card energy-card">
+            <h3>🧭 Focus Energy Map</h3>
+            <div class="energy-insights">
+                <div class="energy-block best-hours">
+                    <p class="energy-label">Total Recollections:</p>
+                    <p class="energy-value">{{ total_conversations }}</p>
+                </div>
+            </div>
+            <div class="energy-visualization">
+                <div class="energy-bar">
+                    <div class="energy-segment low" style="width: 25%;">Morning</div>
+                    <div class="energy-segment medium" style="width: 30%;">Afternoon</div>
+                    <div class="energy-segment high" style="width: 45%;">Evening</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cognitive Patterns -->
+        <div class="evolution-card patterns-card">
+            <h3>🧠 Emerging Topics</h3>
+            <div class="pattern-insights">
+                {% if topic_counts %}
+                {% for topic, count in topic_counts %}
+                <div class="insight-row">
+                    <span class="insight-icon">🔍</span>
+                    <span class="insight-text">{{ topic }}: {{ count }} mentions</span>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No topics detected yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Journey Visualization
+    const canvas = document.getElementById('journey-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = canvas.parentElement;
+    const markerContainer = document.getElementById('goal-markers');
+
+    // Set canvas size
+    function resizeCanvas() {
+        canvas.width = container.offsetWidth;
+        canvas.height = 400;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Sample goals data (in real app, this comes from backend)
+    const goals = [
+        { id: 1, name: 'Graduate', position: 0.3, achieved: false },
+        { id: 2, name: 'Learn Python', position: 0.45, achieved: true },
+        { id: 3, name: 'Get Internship', position: 0.65, achieved: false },
+        { id: 4, name: 'Get Car', position: 0.85, achieved: false }
+    ];
+
+    const currentProgress = 0.5; // 50% of the journey
+
+    // Animation variables
+    let animationTime = 0;
+
+    // Draw curved path with floating effect
+    function drawCurvePath(yOffset, color, progress = 1, glowIntensity = 1) {
+        const startX = 50;
+        const endX = canvas.width - 50;
+        const amplitude = 40;
+        const frequency = 0.015;
+
+        // Multiple glow layers for enhanced effect
+        for (let layer = 0; layer < 3; layer++) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4 - layer;
+            ctx.shadowBlur = (25 - layer * 5) * glowIntensity;
+            ctx.shadowColor = color;
+            ctx.globalAlpha = 0.6 + layer * 0.2;
+
+            ctx.beginPath();
+
+            for (let x = startX; x <= startX + (endX - startX) * progress; x += 2) {
+                const normalizedX = (x - startX) / (endX - startX);
+                // Add floating animation
+                const floatOffset = Math.sin(animationTime * 0.001 + normalizedX * 2) * 8;
+                const wave = Math.sin(normalizedX * Math.PI * 3 + frequency * x + animationTime * 0.001) * amplitude;
+                const y = yOffset + wave + floatOffset;
+
+                if (x === startX) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.stroke();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+    }
+
+    // Draw goals on the path with animation
+    function drawGoals() {
+        markerContainer.innerHTML = '';
+
+        const startX = 50;
+        const endX = canvas.width - 50;
+        const goalsYOffset = 150;
+        const amplitude = 40;
+
+        goals.forEach(goal => {
+            const x = startX + (endX - startX) * goal.position;
+            const normalizedX = goal.position;
+            const floatOffset = Math.sin(animationTime * 0.001 + normalizedX * 2) * 8;
+            const wave = Math.sin(normalizedX * Math.PI * 3 + 0.015 * x + animationTime * 0.001) * amplitude;
+            const y = goalsYOffset + wave + floatOffset;
+
+            // Pulsing glow for markers
+            const pulseGlow = 15 + Math.sin(animationTime * 0.003 + goal.id) * 10;
+
+            // Outer glow
+            ctx.beginPath();
+            ctx.arc(x, y, 12, 0, Math.PI * 2);
+            ctx.fillStyle = goal.achieved ? 'rgba(0, 191, 166, 0.2)' : 'rgba(139, 92, 246, 0.2)';
+            ctx.shadowBlur = pulseGlow;
+            ctx.shadowColor = goal.achieved ? '#00bfa6' : '#8b5cf6';
+            ctx.fill();
+
+            // Draw marker on canvas
+            ctx.beginPath();
+            ctx.arc(x, y, 8, 0, Math.PI * 2);
+            ctx.fillStyle = goal.achieved ? '#00bfa6' : 'rgba(255, 255, 255, 0.3)';
+            ctx.shadowBlur = pulseGlow * 0.7;
+            ctx.fill();
+            ctx.strokeStyle = goal.achieved ? '#00bfa6' : '#8b5cf6';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Create HTML label
+            const label = document.createElement('div');
+            label.className = 'goal-label' + (goal.achieved ? ' achieved' : '');
+            label.style.left = x + 'px';
+            label.style.top = (y - 40) + 'px';
+            label.textContent = goal.name;
+            markerContainer.appendChild(label);
+        });
+    }
+
+    // Draw current position marker with pulsing glow
+    function drawProgressMarker() {
+        const startX = 50;
+        const endX = canvas.width - 50;
+        const progressYOffset = 250;
+        const amplitude = 40;
+
+        const x = startX + (endX - startX) * currentProgress;
+        const normalizedX = currentProgress;
+        const floatOffset = Math.sin(animationTime * 0.001 + normalizedX * 2) * 8;
+        const wave = Math.sin(normalizedX * Math.PI * 3 + 0.015 * x + animationTime * 0.001) * amplitude;
+        const y = progressYOffset + wave + floatOffset;
+
+        // Pulsing effect
+        const pulse = 1 + Math.sin(animationTime * 0.004) * 0.3;
+        const glowIntensity = 25 + Math.sin(animationTime * 0.003) * 15;
+
+        // Multiple glow layers
+        for (let i = 3; i > 0; i--) {
+            ctx.beginPath();
+            ctx.arc(x, y, 12 * pulse * (i * 0.5), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0, 191, 166, ${0.1 / i})`;
+            ctx.shadowBlur = glowIntensity;
+            ctx.shadowColor = '#00bfa6';
+            ctx.fill();
+        }
+
+        // Main marker
+        ctx.beginPath();
+        ctx.arc(x, y, 12 * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = '#00bfa6';
+        ctx.shadowBlur = glowIntensity;
+        ctx.shadowColor = '#00bfa6';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Inner white dot
+        ctx.beginPath();
+        ctx.arc(x, y, 5 * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+    }
+
+    // Animation loop
+    function animate() {
+        animationTime += 16; // ~60fps
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Pulsing glow intensity
+        const glowPulse = 0.7 + Math.sin(animationTime * 0.002) * 0.3;
+
+        // Draw goals path (full) with pulsing glow
+        drawCurvePath(150, '#8b5cf6', 1, glowPulse);
+
+        // Draw progress path (partial) with enhanced glow
+        drawCurvePath(250, '#00bfa6', currentProgress, glowPulse * 1.2);
+
+        // Draw goals
+        drawGoals();
+
+        // Draw current position
+        drawProgressMarker();
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+{% endblock %}

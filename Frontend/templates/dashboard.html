@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<!-- Subtle Navigation -->
+<nav class="dashboard-nav">
+    <div class="nav-left">
+        <a href="/" class="nav-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Rewind Logo" class="nav-logo-img">
+            <span class="rewind-text">Rewind</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-item active">Today</a>
+        <a href="/conversation" class="nav-item">Reflect</a>
+        <a href="/memory-explorer" class="nav-item">Memories</a>
+        <a href="/evolution" class="nav-item">Evolution</a>
+    </div>
+</nav>
+
+<!-- Main Dashboard -->
+<main class="dashboard-container">
+    <!-- Personal Greeting -->
+    <div class="greeting-section">
+        <h1 class="greeting-title">Good evening, Fatma.</h1>
+        <p class="greeting-subtitle">You usually focus best around this time.</p>
+    </div>
+
+    <!-- Today's Flow -->
+    <div class="today-flow">
+        <!-- Timeline Section -->
+        <div class="timeline-section">
+            <div class="timeline-header">
+                <div class="header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <h2>Recent Reflections</h2>
+            </div>
+
+            <div class="timeline-flow">
+                <div class="timeline-line"></div>
+
+                {% for conv in recent_conversations %}
+                <div class="timeline-event">
+                    <div class="event-marker"></div>
+                    <div class="event-content">
+                        <span class="event-time">{{ conv.time|slice:"11:16" }}</span>
+                        <span class="event-title">{{ conv.question|truncatechars:30 }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No recent reflections.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Insights Stream -->
+        <div class="insights-stream">
+            <!-- Project Stats -->
+            <div class="insight-panel focus-tracker">
+                <div class="panel-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span>Knowledge Base</span>
+                </div>
+                <div class="panel-body">
+                    <div class="focus-stats">
+                        <div class="focus-metric">
+                            <div class="metric-value">{{ stats.total_memories }}</div>
+                            <div class="metric-label">Documents Processed</div>
+                        </div>
+                        <div class="focus-metric">
+                            <div class="metric-value">{{ stats.total_conversations }}</div>
+                            <div class="metric-label">Conversations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Spotlight -->
+            {% if spotlight %}
+            <div class="insight-panel memory-spotlight">
+                <div class="panel-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span>Memory Spotlight</span>
+                </div>
+                <div class="panel-body">
+                    <div class="spotlight-media">
+                        {% if spotlight.file_type == 'image' %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="M21 15l-5-5L5 21" />
+                        </svg>
+                        {% else %}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <path d="M14 2v6h6" />
+                        </svg>
+                        {% endif %}
+                    </div>
+                    <div class="spotlight-info">
+                        <h3>{{ spotlight.category|title }}</h3>
+                        <p class="spotlight-title">{{ spotlight.domain }}</p>
+                        <p class="spotlight-hint">{{ spotlight.description|truncatechars:80 }}</p>
+                    </div>
+                </div>
+                <button class="panel-action" onclick="window.location.href='/memory-explorer'">
+                    <span>Open Memory</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14" />
+                        <path d="M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            {% endif %}
+
+            <!-- Top Topics -->
+            <div class="insight-panel pattern-insight">
+                <div class="panel-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <span>Knowledge Gaps & Trends</span>
+                </div>
+                <div class="panel-body">
+                    <p class="pattern-lead">Trending in your journey:</p>
+                    <div class="pattern-conditions">
+                        {% for topic in stats.top_topics %}
+                        <div class="condition-item">
+                            <div class="condition-dot"></div>
+                            <span>{{ topic }}</span>
+                        </div>
+                        {% empty %}
+                        <p>No topics tracked yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reflection Access -->
+            <div class="insight-panel reflection-prompt">
+                <div class="prompt-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h8" />
+                        <path d="M8 14h4" />
+                    </svg>
+                </div>
+                <input type="text" class="reflection-quick-input" placeholder="What's on your mind right now?"
+                    onclick="window.location.href='/conversation'">
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

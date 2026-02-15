@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Memory Architect - Hackathon 2026{% endblock %}
+
+{% block content %}
+<section class="page-header header-memory">
+    <div class="header-content">
+        <div class="header-icon">💾</div>
+        <h1>Memory Architect</h1>
+        <p class="header-subtitle">Gestion de la mémoire vectorielle et persistance</p>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-container">
+        <div class="detail-card">
+            <h2>👤 Rôle & Responsabilités</h2>
+            <p>
+                Le Memory Architect conçoit et maintient le système de stockage vectoriel. 
+                Cette personne assure la persistance des données, l'indexation efficace et 
+                la récupération rapide d'informations pertinentes via FAISS.
+            </p>
+        </div>
+
+        <div class="creative-tech-section">
+            <h2 class="animated-title">🛠️ Le Cerveau Vectoriel</h2>
+            <div class="tech-showcase">
+                <div class="tech-card floating">
+                    <div class="tech-icon">🔍</div>
+                    <h3>FAISS Power</h3>
+                    <p>La vitesse de la lumière pour vos recherches</p>
+                    <div class="tech-badge">Ultra-rapide</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.2s">
+                    <div class="tech-icon">📊</div>
+                    <h3>Meta Manager</h3>
+                    <p>L'organisateur ultime de vos données</p>
+                    <div class="tech-badge">Structure</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.4s">
+                    <div class="tech-icon">💽</div>
+                    <h3>Forever Storage</h3>
+                    <p>Vos données, toujours là quand vous en avez besoin</p>
+                    <div class="tech-badge">Persistence</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.6s">
+                    <div class="tech-icon">🎯</div>
+                    <h3>Embedding Magic</h3>
+                    <p>BERT & OpenAI - Transformez tout en vecteurs</p>
+                    <div class="tech-badge">Vectorisation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h2>🚀 Architecture Mémoire</h2>
+            <div class="feature-showcase">
+                <div class="showcase-item">
+                    <span class="showcase-number">01</span>
+                    <h3>Vectorization</h3>
+                    <p>Conversion du texte en vecteurs denses</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">02</span>
+                    <h3>Indexing</h3>
+                    <p>Construction d'index FAISS optimisés</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">03</span>
+                    <h3>Similarity Search</h3>
+                    <p>Recherche des k plus proches voisins</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">04</span>
+                    <h3>Result Ranking</h3>
+                    <p>Classement et filtrage des résultats</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-diagram">
+            <h3>💡 Comment ça marche ?</h3>
+            <div class="diagram-flow">
+                <div class="flow-step">
+                    <div class="flow-icon">📝</div>
+                    <p>Document</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-icon">🔢</div>
+                    <p>Embeddings</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-icon">💾</div>
+                    <p>FAISS Index</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-icon">🔍</div>
+                    <p>Retrieval</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Vecteurs Indexés</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">&lt;50ms</div>
+                <div class="stat-label">Temps de Recherche</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Précision Retrieval</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="/multimodal" class="btn btn-primary">← Multimodal Processing</a>
+            <a href="/automation" class="btn btn-secondary">Automation →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

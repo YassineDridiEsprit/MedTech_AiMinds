@@ -1,0 +1,417 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+
+<!-- Navigation -->
+<nav class="dashboard-nav landing-nav">
+    <div class="nav-left">
+        <a href="/" class="nav-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Rewind Logo" class="nav-logo-img">
+            <span class="rewind-text">Rewind</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="/dashboard" class="nav-item">Enter Your Space</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-sanctuary">
+    <!-- Racing Lines Background (only in hero) -->
+    <div class="racing-lines-bg">
+        <canvas id="racing-canvas"></canvas>
+        <div class="particles-overlay"></div>
+        <div class="constellation-dots"></div>
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+    
+    <div class="hero-content-sanctuary">
+        <h1 class="hero-headline">
+            Understand your past.<br>
+            Navigate your present.<br>
+            <span class="glow-text">Grow into who you're becoming.</span>
+        </h1>
+        
+        <p class="hero-subtext">
+            A personal space to organize your knowledge, understand your patterns,<br>
+            and discover the threads that connect your thoughts across time.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="/dashboard" class="btn-sanctuary btn-primary-sanctuary">
+                <span>Enter Your Space</span>
+            </a>
+            <a href="#how-it-works" class="btn-sanctuary btn-secondary-sanctuary">
+                <span>See How It Works</span>
+            </a>
+        </div>
+        
+        <div class="living-whispers">
+            <span class="whisper">Memory archive syncing</span>
+            <span class="whisper-dot">•</span>
+            <span class="whisper">Pattern detection active</span>
+            <span class="whisper-dot">•</span>
+            <span class="whisper">Last insight generated 2h ago</span>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- Functionalities Section -->
+<section class="functionalities" id="how-it-works">
+    <div class="section-header-sanctuary">
+        <h2 class="section-title-sanctuary">What This Space Offers</h2>
+        <p class="section-subtitle-sanctuary">
+            These aren't just features. They're capabilities designed to help you think, remember, and grow.
+        </p>
+    </div>
+    
+    <div class="capabilities-flow">
+        <div class="capability-card">
+            <div class="capability-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a10 10 0 0 1 10 10a10 10 0 0 1-10 10a10 10 0 0 1-10-10a10 10 0 0 1 10-10z"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </div>
+            <h3>Remember What Matters</h3>
+            <p>Find things you forgot you saved. Resurface ideas when you need them most.</p>
+        </div>
+        
+        <div class="capability-card">
+            <div class="capability-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18"/>
+                    <path d="M9 21V9"/>
+                </svg>
+            </div>
+            <h3>Turn Moments Into Knowledge</h3>
+            <p>Photos, notes, and files become usable memories you can actually find again.</p>
+        </div>
+        
+        <div class="capability-card">
+            <div class="capability-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 20V10"/>
+                    <path d="M12 20V4"/>
+                    <path d="M6 20v-6"/>
+                </svg>
+            </div>
+            <h3>See Your Personal Patterns</h3>
+            <p>Discover trends in how you learn, work, and think about your world.</p>
+        </div>
+        
+        <div class="capability-card">
+            <div class="capability-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+            </div>
+            <h3>Grow Through Reflection</h3>
+            <p>Understand yourself better through patterns you didn't know existed.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Emotional Trust Section -->
+<section class="trust-section">
+    <div class="trust-reveal">
+        <div class="trust-left">
+            <span class="trust-label">Privacy First</span>
+            <h2 class="trust-title">Your Space.<br>Your Data.<br>Your Control.</h2>
+        </div>
+        <div class="trust-right">
+            <p class="trust-text">
+                Everything stays on your device. No cloud storage, no tracking, no judgment.
+                This is a private sanctuary for your thoughts, not a product designed to extract value from your data.
+            </p>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon-small">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <span>Local storage</span>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon-small">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <span>No tracking</span>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon-small">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span>Complete privacy</span>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon-small">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <span>You own everything</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+    <div class="cta-container">
+        <div class="cta-glow"></div>
+        <h2 class="final-cta-title">Ready to understand<br>yourself better?</h2>
+        <p class="cta-subtitle">Start your journey toward clarity and self-discovery</p>
+        <a href="/dashboard" class="btn-sanctuary btn-primary-sanctuary btn-large">
+            <span>Enter Your Space</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"/>
+                <path d="M12 5l7 7-7 7"/>
+            </svg>
+        </a>
+        <p class="cta-note">No account needed. Your data stays with you.</p>
+    </div>
+</section>
+
+<script>
+const canvas = document.getElementById('racing-canvas');
+const ctx = canvas.getContext('2d');
+
+// Get hero section dimensions
+const heroSection = document.querySelector('.hero-sanctuary');
+let width = canvas.width = heroSection.offsetWidth;
+let height = canvas.height = heroSection.offsetHeight;
+
+window.addEventListener('resize', () => {
+    width = canvas.width = heroSection.offsetWidth;
+    height = canvas.height = heroSection.offsetHeight;
+});
+
+// Racing Line class
+class RacingLine {
+    constructor(color, speed, yPercent, opacity, blur, headSpeed, trailLength, maxProgress) {
+        this.speed = speed;
+        this.yPercent = yPercent;
+        this.color = color;
+        this.opacity = opacity;
+        this.blur = blur;
+        this.time = 0;
+        this.headSpeed = headSpeed;
+        this.headPosition = 0;
+        this.trailLength = trailLength;
+        this.maxProgress = maxProgress; // Max percentage of screen width (e.g., 0.7 = 70%)
+        this.maxPosition = width * this.maxProgress;
+    }
+    
+    update() {
+        this.time += this.speed;
+        this.maxPosition = width * this.maxProgress;
+        
+        // Head advances but never reaches the end
+        this.headPosition += this.headSpeed;
+        
+        // Slow down as approaching max position
+        if (this.headPosition > this.maxPosition) {
+            this.headPosition = this.maxPosition;
+        }
+    }
+    
+    getYAtX(x) {
+        const y = height * this.yPercent;
+        const wave1 = Math.sin((x + this.time * 50) * 0.003) * 60;
+        const wave2 = Math.sin((x + this.time * 30) * 0.007) * 30;
+        const wave3 = Math.cos((x + this.time * 20) * 0.005) * 20;
+        return y + wave1 + wave2 + wave3;
+    }
+    
+    draw() {
+        // Draw the trail behind the head
+        const trailStart = Math.max(0, this.headPosition - this.trailLength);
+        const trailEnd = this.headPosition;
+        
+        ctx.shadowBlur = this.blur;
+        ctx.shadowColor = this.color;
+        
+        ctx.lineWidth = this.blur / 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        
+        // Draw trail with gradient fade
+        ctx.beginPath();
+        
+        for (let x = trailStart; x <= trailEnd; x += 2) {
+            const finalY = this.getYAtX(x);
+            
+            // Calculate fade based on distance from head
+            const distanceFromHead = this.headPosition - x;
+            const fadeOpacity = Math.max(0, 1 - (distanceFromHead / this.trailLength));
+            
+            ctx.strokeStyle = this.color + Math.floor(fadeOpacity * this.opacity * 255).toString(16).padStart(2, '0');
+            
+            if (x === trailStart) {
+                ctx.moveTo(x, finalY);
+            } else {
+                ctx.lineTo(x, finalY);
+                // Draw segment by segment for gradient effect
+                if (x % 20 === 0) {
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(x, finalY);
+                }
+            }
+        }
+        
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        
+        // Draw the racing head (bright glowing point)
+        const headY = this.getYAtX(this.headPosition);
+        
+        // Outer glow
+        const outerGradient = ctx.createRadialGradient(this.headPosition, headY, 0, this.headPosition, headY, 35);
+        outerGradient.addColorStop(0, this.color + 'ff');
+        outerGradient.addColorStop(0.3, this.color + 'bb');
+        outerGradient.addColorStop(0.6, this.color + '55');
+        outerGradient.addColorStop(1, this.color + '00');
+        
+        ctx.fillStyle = outerGradient;
+        ctx.beginPath();
+        ctx.arc(this.headPosition, headY, 35, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Middle glow
+        const middleGradient = ctx.createRadialGradient(this.headPosition, headY, 0, this.headPosition, headY, 18);
+        middleGradient.addColorStop(0, '#ffffff');
+        middleGradient.addColorStop(0.4, this.color + 'ff');
+        middleGradient.addColorStop(1, this.color + '00');
+        
+        ctx.fillStyle = middleGradient;
+        ctx.beginPath();
+        ctx.arc(this.headPosition, headY, 18, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Bright white core
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowBlur = 25;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.headPosition, headY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+    
+    drawNodes() {
+        // Draw small glowing nodes along the trail (very subtle)
+        const nodeSpacing = 180;
+        const numNodes = Math.floor(this.headPosition / nodeSpacing);
+        
+        for (let i = 1; i <= numNodes; i++) {
+            const nodeX = i * nodeSpacing;
+            
+            // Only draw nodes that are within the trail
+            if (nodeX < this.headPosition - this.trailLength) continue;
+            if (nodeX > this.headPosition) break;
+            
+            const nodeY = this.getYAtX(nodeX);
+            
+            // Distance from head affects opacity
+            const distanceFromHead = this.headPosition - nodeX;
+            const fadeOpacity = Math.max(0, 1 - (distanceFromHead / this.trailLength));
+            
+            // Pulsing effect
+            const pulsePhase = (this.time + i * 2) % 6;
+            const pulseOpacity = 0.3 + Math.sin(pulsePhase) * 0.2;
+            
+            const finalOpacity = fadeOpacity * pulseOpacity * 0.5;
+            
+            // Draw soft glow
+            const nodeGradient = ctx.createRadialGradient(nodeX, nodeY, 0, nodeX, nodeY, 12);
+            nodeGradient.addColorStop(0, this.color + Math.floor(finalOpacity * 255).toString(16).padStart(2, '0'));
+            nodeGradient.addColorStop(0.5, this.color + Math.floor(finalOpacity * 128).toString(16).padStart(2, '0'));
+            nodeGradient.addColorStop(1, this.color + '00');
+            
+            ctx.fillStyle = nodeGradient;
+            ctx.beginPath();
+            ctx.arc(nodeX, nodeY, 12, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw small bright core
+            ctx.fillStyle = this.color + Math.floor(finalOpacity * 180).toString(16).padStart(2, '0');
+            ctx.beginPath();
+            ctx.arc(nodeX, nodeY, 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+}
+
+// Create lines - future line races faster and reaches further
+// maxProgress: 0.75 = reaches 75% of screen, 0.6 = reaches 60% of screen
+const futureLine = new RacingLine('#00bfa6', 0.6, 0.42, 1, 15, 3.5, 1400, 0.75);  // Reaches 75% of screen
+const currentLine = new RacingLine('#8b5cf6', 0.2, 0.58, 0.7, 12, 1.2, 1200, 0.60);  // Reaches 60% of screen
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+    
+    currentLine.update();
+    currentLine.draw();
+    currentLine.drawNodes();
+    
+    futureLine.update();
+    futureLine.draw();
+    futureLine.drawNodes();
+    
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+<script>
+// Scroll-triggered animations
+const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observe all sections
+document.querySelectorAll('.functionalities, .trust-section, .final-cta').forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+{% endblock %}

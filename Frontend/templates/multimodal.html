@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Multimodal Processing - Hackathon 2026{% endblock %}
+
+{% block content %}
+<section class="page-header header-multimodal">
+    <div class="header-content">
+        <div class="header-icon">📄</div>
+        <h1>Multimodal Processing</h1>
+        <p class="header-subtitle">Extraction et traitement de documents multimodaux</p>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-container">
+        <div class="detail-card">
+            <h2>👤 Rôle & Responsabilités</h2>
+            <p>
+                Le Multimodal Processing Lead gère l'extraction et le traitement de contenu 
+                de diverses sources : PDF, images, texte scanné. Cette personne assure la 
+                transformation des données brutes en informations structurées exploitables.
+            </p>
+        </div>
+
+        <div class="creative-tech-section">
+            <h2 class="animated-title">🛠️ La Boîte à Outils Magique</h2>
+            <div class="tech-showcase">
+                <div class="tech-card floating">
+                    <div class="tech-icon">📑</div>
+                    <h3>PDF Wizard</h3>
+                    <p>PyPDF2 & pdfplumber - Maîtres de l'extraction</p>
+                    <div class="tech-badge">Documents</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.2s">
+                    <div class="tech-icon">👁️</div>
+                    <h3>Vision OCR</h3>
+                    <p>Tesseract & EasyOCR - Vos yeux numériques</p>
+                    <div class="tech-badge">Reconnaissance</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.4s">
+                    <div class="tech-icon">🔍</div>
+                    <h3>Smart Extractor</h3>
+                    <p>Extraction intelligente de contenu</p>
+                    <div class="tech-badge">Analyse</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.6s">
+                    <div class="tech-icon">✂️</div>
+                    <h3>Chunking Pro</h3>
+                    <p>Découpage optimal et contextuel</p>
+                    <div class="tech-badge">Optimisation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h2>🚀 Pipeline de Traitement</h2>
+            <div class="feature-showcase">
+                <div class="showcase-item">
+                    <span class="showcase-number">01</span>
+                    <h3>Document Ingestion</h3>
+                    <p>Réception et validation des documents entrants</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">02</span>
+                    <h3>Content Extraction</h3>
+                    <p>Extraction du texte, images et structures</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">03</span>
+                    <h3>OCR Processing</h3>
+                    <p>Reconnaissance optique pour documents scannés</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">04</span>
+                    <h3>Smart Chunking</h3>
+                    <p>Découpage intelligent préservant le contexte</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">Précision OCR</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Formats Supportés</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">&lt;2s</div>
+                <div class="stat-label">Temps de Traitement</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="/" class="btn btn-primary">← Retour à l'accueil</a>
+            <a href="/memory" class="btn btn-secondary">Memory Architecture →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

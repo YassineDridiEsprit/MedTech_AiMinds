@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Demo & UX - Hackathon 2026{% endblock %}
+
+{% block content %}
+<section class="page-header header-demo">
+    <div class="header-content">
+        <div class="header-icon">✨</div>
+        <h1>UX & Demo Lead</h1>
+        <p class="header-subtitle">Interface utilisateur et démonstration</p>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-container">
+        <div class="detail-card">
+            <h2>👤 Rôle & Responsabilités</h2>
+            <p>
+                Le UX & Demo Lead crée l'expérience utilisateur et prépare les démonstrations. 
+                Cette personne conçoit les interfaces Streamlit, développe le flow de démo 
+                et prépare le pitch pour présenter le projet de manière impactante.
+            </p>
+        </div>
+
+        <div class="creative-tech-section">
+            <h2 class="animated-title">🛠️ L'Atelier Créatif</h2>
+            <div class="tech-showcase">
+                <div class="tech-card floating">
+                    <div class="tech-icon">🎨</div>
+                    <h3>Streamlit Studio</h3>
+                    <p>Créez des interfaces magnifiques en quelques lignes</p>
+                    <div class="tech-badge">Interface</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.2s">
+                    <div class="tech-icon">🎭</div>
+                    <h3>Show Director</h3>
+                    <p>Orchestrez une démo qui impressionne</p>
+                    <div class="tech-badge">Expérience</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.4s">
+                    <div class="tech-icon">📊</div>
+                    <h3>Viz Master</h3>
+                    <p>Plotly & matplotlib - Des graphiques qui parlent</p>
+                    <div class="tech-badge">Visualisation</div>
+                </div>
+                <div class="tech-card floating" style="animation-delay: 0.6s">
+                    <div class="tech-icon">🎤</div>
+                    <h3>Pitch Perfect</h3>
+                    <p>Racontez une histoire inoubliable</p>
+                    <div class="tech-badge">Storytelling</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h2>🚀 Demo Flow</h2>
+            <div class="feature-showcase">
+                <div class="showcase-item">
+                    <span class="showcase-number">01</span>
+                    <h3>Introduction</h3>
+                    <p>Présentation du problème et de la solution</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">02</span>
+                    <h3>Upload Demo</h3>
+                    <p>Démonstration du téléchargement de documents</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">03</span>
+                    <h3>Processing Live</h3>
+                    <p>Visualisation du traitement en temps réel</p>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-number">04</span>
+                    <h3>Q&A Showcase</h3>
+                    <p>Questions-réponses avec l'IA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-preview">
+            <h3>🎬 Aperçu de la Demo</h3>
+            <div class="preview-container">
+                <div class="preview-screen">
+                    <div class="screen-header">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="demo-section">
+                            <h4>📤 Upload de Document</h4>
+                            <div class="upload-box">
+                                <span class="upload-icon">📄</span>
+                                <p>Glissez-déposez vos fichiers ici</p>
+                                <small>PDF, images, ou texte</small>
+                            </div>
+                        </div>
+                        <div class="demo-section">
+                            <h4>💬 Posez vos Questions</h4>
+                            <div class="chat-preview">
+                                <div class="message user-message">
+                                    <span>👤</span>
+                                    <p>Quels sont les points clés du document ?</p>
+                                </div>
+                                <div class="message ai-message">
+                                    <span>🤖</span>
+                                    <p>Voici les 3 points principaux...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ux-principles">
+            <h3>💡 Principes UX</h3>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <span class="principle-emoji">⚡</span>
+                    <h4>Rapidité</h4>
+                    <p>Interactions instantanées et feedback immédiat</p>
+                </div>
+                <div class="principle-card">
+                    <span class="principle-emoji">🎯</span>
+                    <h4>Clarté</h4>
+                    <p>Interface claire et navigation intuitive</p>
+                </div>
+                <div class="principle-card">
+                    <span class="principle-emoji">😊</span>
+                    <h4>Plaisir</h4>
+                    <p>Expérience agréable avec des animations</p>
+                </div>
+                <div class="principle-card">
+                    <span class="principle-emoji">♿</span>
+                    <h4>Accessibilité</h4>
+                    <p>Utilisable par tous, partout</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pitch-section">
+            <h3>🎤 Structure du Pitch</h3>
+            <div class="pitch-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Le Problème (30s)</h4>
+                        <p>Surcharge d'information, difficulté à retrouver des connaissances</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Notre Solution (1min)</h4>
+                        <p>Plateforme IA pour transformer documents en connaissances</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Demo Live (2min)</h4>
+                        <p>Démonstration interactive du système</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Impact & Vision (30s)</h4>
+                        <p>Potentiel et applications futures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="/automation" class="btn btn-primary">← Automation</a>
+            <a href="/" class="btn btn-secondary">🏠 Accueil</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
