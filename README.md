@@ -109,11 +109,25 @@ python manage.py runserver
 
 ## 📁 Project Structure
 
-- `agents/`: Core AI agents (Ingestion, Retrieval, API).
-- `Frontend/`: Django web application templates and styles.
-- `data/`: Input folder for raw documents.
-- `data_cleaned/`: Automatically organized and processed files.
-- `long_term_memory.db`: SQLite database for persistent intelligence.
+```text
+MedTechHack/
+├── agents/                  # AI Intelligence Layer
+│   ├── data_detection_agent.py    # Ingestion & Multi-modal processing
+│   ├── retrieval_qa_agent.py      # RAG & Reasoning engine
+│   └── agent_api.py               # Flask API wrapper for agents
+├── Frontend/                # User Interface Layer (Django)
+│   ├── core/                      # Application logic & views
+│   ├── hackathon_project/         # Django settings & config
+│   ├── static/                    # CSS, JS, and Images
+│   └── templates/                 # HTML templates
+├── data/                    # Raw input folder (Drop files here)
+├── data_cleaned/            # Processed & organized output
+├── ARCHITECTURE.md          # Deep technical documentation
+├── long_term_memory.db      # SQLite persistent memory
+├── .gitignore               # Root-level exclusions
+├── requirements.txt         # Project dependencies
+└── README.md                # This master documentation
+```
 
 ---
 
